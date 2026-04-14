@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>俄罗斯方块</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <h1>俄罗斯方块</h1>
+        </div>
+        
+        <div class="game-content">
+            <div class="game-board-wrapper">
+                <canvas id="gameCanvas" width="300" height="600"></canvas>
+                <div id="pauseOverlay" class="pause-overlay hidden">
+                    <div class="pause-content">
+                        <h2>游戏暂停</h2>
+                        <p>按 P 键或点击按钮继续</p>
+                    </div>
+                </div>
+                <div id="gameOverOverlay" class="game-over-overlay hidden">
+                    <div class="game-over-content">
+                        <h2>游戏结束</h2>
+                        <p id="finalScore">得分: 0</p>
+                        <p id="highScoreDisplay">最高分: 0</p>
+                        <p id="newRecord" class="new-record hidden">🎉 新纪录！</p>
+                        <button id="restartBtn" class="btn">重新开始</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-panel">
+                <div class="info-box">
+                    <h3>下一个方块</h3>
+                    <canvas id="nextCanvas" width="120" height="120"></canvas>
+                </div>
+                
+                <div class="info-box">
+                    <h3>分数</h3>
+                    <p id="score">0</p>
+                </div>
+                
+                <div class="info-box">
+                    <h3>最高分</h3>
+                    <p id="highScore">0</p>
+                </div>
+                
+                <div class="info-box">
+                    <h3>等级</h3>
+                    <p id="level">1</p>
+                </div>
+                
+                <div class="info-box">
+                    <h3>消除行数</h3>
+                    <p id="lines">0</p>
+                </div>
+                
+                <button id="pauseBtn" class="btn">暂停 (P)</button>
+                <button id="newGameBtn" class="btn">新游戏</button>
+                
+                <div class="controls-info">
+                    <h3>操作说明</h3>
+                    <ul>
+                        <li><span class="key">←</span> 左移</li>
+                        <li><span class="key">→</span> 右移</li>
+                        <li><span class="key">↑</span> 旋转</li>
+                        <li><span class="key">↓</span> 软降</li>
+                        <li><span class="key">空格</span> 硬降</li>
+                        <li><span class="key">P</span> 暂停</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/block.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/input.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
